@@ -823,139 +823,139 @@
 				<name>Base</name>
 				<description>Launch for: Offices, Array 26, Array 27</description>
 				<styleUrl>#baseStyle</styleUrl>
-				<Point><coordinates>-78.1922174378,43.0972242460,0</coordinates></Point>
+				<Point><coordinates>-78.1922140000,43.0972440000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-18-tol">
 				<name>Array 18 TOL</name>
 				<description>Launch for: Array 18</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2296779556,43.0900452401,0</coordinates></Point>
+				<Point><coordinates>-78.2304830000,43.0900700000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-21-tol">
 				<name>Array 21 TOL</name>
 				<description>Launch for: Array 20, Array 21</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2055385277,43.1012105896,0</coordinates></Point>
+				<Point><coordinates>-78.2064820000,43.1007750000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-23-tol">
 				<name>Array 23 TOL</name>
 				<description>Launch for: Array 23</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2128950525,43.0922126052,0</coordinates></Point>
+				<Point><coordinates>-78.2121620000,43.0926950000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-25w-tol">
 				<name>Array 25W TOL</name>
 				<description>Launch for: Array 24, Array 25W, Array 25E</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2166541742,43.0821840310,0</coordinates></Point>
+				<Point><coordinates>-78.2167960000,43.0821790000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-22-tol">
 				<name>Array 22 TOL</name>
 				<description>Launch for: Array 22</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2179364500,43.0966672142,0</coordinates></Point>
+				<Point><coordinates>-78.2176050000,43.0968590000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-04-tol">
 				<name>Array 04 TOL</name>
 				<description>Launch for: Array 03, Array 04, Array 05</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2323103157,43.1050547310,0</coordinates></Point>
+				<Point><coordinates>-78.2326040000,43.1046490000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-16-tol">
 				<name>Array 16 TOL</name>
 				<description>Launch for: Array 16</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2408959011,43.0954198788,0</coordinates></Point>
+				<Point><coordinates>-78.2411600000,43.0955130000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-15e-tol">
 				<name>Array 15E TOL</name>
 				<description>Launch for: Array 15W, Array 15E</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2471865940,43.0893941331,0</coordinates></Point>
+				<Point><coordinates>-78.2472280000,43.0894450000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-14-tol">
 				<name>Array 14 TOL</name>
 				<description>Launch for: Array 13, Array 14</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2564783556,43.0960697298,0</coordinates></Point>
+				<Point><coordinates>-78.2567140000,43.0964520000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-11-tol">
 				<name>Array 11 TOL</name>
 				<description>Launch for: Array 11</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2714260824,43.0912836201,0</coordinates></Point>
+				<Point><coordinates>-78.2714600000,43.0911220000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-12-tol">
 				<name>Array 12 TOL</name>
 				<description>Launch for: Array 12</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2691503421,43.1018006655,0</coordinates></Point>
+				<Point><coordinates>-78.2692120000,43.1017930000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-17-tol">
 				<name>Array 17 TOL</name>
 				<description>Launch for: Array 17</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2322745389,43.1015481154,0</coordinates></Point>
+				<Point><coordinates>-78.2338620000,43.1014610000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-01-tol">
 				<name>Array 01 TOL</name>
 				<description>Launch for: Array 01</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2627079734,43.1058494039,0</coordinates></Point>
+				<Point><coordinates>-78.2626520000,43.1058760000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-06-tol">
 				<name>Array 06 TOL</name>
 				<description>Launch for: Array 06</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2122154183,43.1077124871,0</coordinates></Point>
+				<Point><coordinates>-78.2125270000,43.1077310000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-substation-tol">
 				<name>Substation TOL</name>
 				<description>Launch for: Substation, Array 19</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2130059067,43.1044455202,0</coordinates></Point>
+				<Point><coordinates>-78.2130590000,43.1045800000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-28-tol">
 				<name>Array 28 TOL</name>
 				<description>Launch for: Array 28</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.1763971118,43.0969656328,0</coordinates></Point>
+				<Point><coordinates>-78.1753610000,43.0970390000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-30-tol">
 				<name>Array 30 TOL</name>
 				<description>Launch for: Array 30</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.1670191633,43.0935225748,0</coordinates></Point>
+				<Point><coordinates>-78.1633570000,43.0935190000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-29-tol">
 				<name>Array 29 TOL</name>
 				<description>Launch for: Array 29</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.1655644351,43.1003587226,0</coordinates></Point>
+				<Point><coordinates>-78.1653450000,43.1000640000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-02e-tol">
 				<name>Array 02E TOL</name>
 				<description>Launch for: Array 02W, Array 02E</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2465738784,43.1076543994,0</coordinates></Point>
+				<Point><coordinates>-78.2466000000,43.1076550000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-west-laydown-tol">
 				<name>West Laydown TOL</name>
 				<description>Launch for: West Laydown</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.2765809585,43.0956735770,0</coordinates></Point>
+				<Point><coordinates>-78.2757600000,43.0947620000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-08-tol">
 				<name>Array 08 TOL</name>
 				<description>Launch for: Array 07, Array 08</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.1924898048,43.1121507776,0</coordinates></Point>
+				<Point><coordinates>-78.1925150000,43.1121590000,0</coordinates></Point>
 			</Placemark>
 			<Placemark id="tol-array-10-tol">
 				<name>Array 10 TOL</name>
 				<description>Launch for: Array 09, Array 10</description>
 				<styleUrl>#tolStyle</styleUrl>
-				<Point><coordinates>-78.1760073052,43.1085990502,0</coordinates></Point>
+				<Point><coordinates>-78.1760380000,43.1086110000,0</coordinates></Point>
 			</Placemark>
 		</Folder>
 		<Folder>
