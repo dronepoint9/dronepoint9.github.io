@@ -170,9 +170,9 @@ footer{padding:6px 16px 28px;font-size:12px;color:var(--muted)}
   <div id="next"></div>
   <div id="edit">
     <div class="lab">Edit routes, entrances and TOLs</div>
-    <div class="seg" id="emode"><button data-m="route" class="on">Trace route</button><button data-m="ent">Entrance</button><button data-m="alt">Alt access</button><button data-m="tol">TOL</button><button data-m="agl">Altitudes</button></div>
+    <div class="seg" id="emode"><button data-m="route" class="on">Trace route</button><button data-m="ent">Entrance</button><button data-m="alt">Alt access</button><button data-m="tol">TOL</button></div>
     <select id="esel"></select>
-    <div class="meta" id="ehint"></div><div id="eaglrow" style="display:none;gap:8px;align-items:center;margin-top:8px"><input id="eagl" type="number" inputmode="numeric" min="50" max="400" style="flex:1;font:inherit;font-size:16px;padding:9px;border:1px solid var(--line);border-radius:9px"><span style="font-weight:600;color:var(--muted)">ft AGL</span><button id="eaglsave" style="border:0;background:var(--tol);color:#fff;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700">Save</button></div><button id="eloc" style="display:none;width:100%;margin-top:8px;border:1px solid var(--tol);background:#fff;color:var(--tol);border-radius:9px;padding:10px;font:inherit;font-size:14px;font-weight:700">Use my location for this TOL</button>
+    <div class="meta" id="ehint"></div><button id="eloc" style="display:none;width:100%;margin-top:8px;border:1px solid var(--tol);background:#fff;color:var(--tol);border-radius:9px;padding:10px;font:inherit;font-size:14px;font-weight:700">Use my location for this TOL</button>
     <div class="btns"><button id="eundo">Undo</button><button id="eclear">Clear</button><button id="ecopy" class="pri">Copy</button><button id="eexit">Done</button></div>
     <div class="meta" id="estat" style="margin-top:8px"></div>
     <textarea id="eout" readonly></textarea>
@@ -693,15 +693,12 @@ let editOn=false,emodeV='route';
 const LEGS=[];{const seen=new Set(),B=D.tols.find(x=>x.base),t0=tolOf(0);if(B.id!==t0.id){seen.add(B.id+'>'+t0.id);LEGS.push({key:B.id+'>'+t0.id,from:B,to:t0,label:`Start: Base to #1 ${D.order[0].flight}`})}for(let k=1;k<D.order.length;k++){const p=tolOf(k-1),t=tolOf(k);if(p.id===t.id)continue;const key=p.id+'>'+t.id;if(seen.has(key))continue;seen.add(key);
   LEGS.push({key,from:p,to:t,label:`#${k} ${D.order[k-1].flight} to #${k+1} ${D.order[k].flight}`})}}
 const ETOLS=[];{const seen=new Set();D.order.forEach((o,k)=>{const t=tolOf(k);if(!seen.has(t.id)){seen.add(t.id);ETOLS.push({t,label:`${TN(t.id)} (${o.flight})`})}})}
-// commanded altitude per array (ft AGL); a phone-side change in Edit > Altitudes wins until it is baked in
-const agl=n=>(n in EDITS.agl)?EDITS.agl[n]:BAKED.agl[n];
+// commanded altitude per array (ft AGL), fixed
+const agl=n=>BAKED.agl[n];
 const aglList=o=>{const v=o.members.map(m=>agl(m));return v.every(x=>x===v[0])&&o.members.length>1?`all ${v[0]} ft`:o.members.length>1?o.members.map(m=>`${AL(m)}: ${agl(m)}`).join(' · ')+' ft':`${v[0]} ft`};
 const AFL=[...new Set(D.order.map(o=>o.flight))].flatMap(f=>ALT_IN[f]?[f,inKey(f)]:[f]);
-const AGL_ORDER=[...new Set(D.order.flatMap(o=>o.members))];
-function fillSel(keep){const v=keep?esel.value:null;eloc.style.display=emodeV==='tol'?'block':'none';eaglrow.style.display=emodeV==='agl'?'flex':'none';
-  if(emodeV==='agl'){esel.innerHTML=AGL_ORDER.map(m=>`<option value="${m}">${AL(m)} · ${agl(m)} ft${m in EDITS.agl?' · changed (was '+BAKED.agl[m]+')':''}</option>`).join('');if(v)esel.value=v;eagl.value=agl(esel.value);
-    ehint.textContent='Pick an array, type the new commanded altitude and Save. Undo puts it back to the built-in value. Copy sends your changes to Claude.';
-    const nc=Object.keys(EDITS.agl).length;estat.textContent=nc?`${nc} altitude${nc===1?'':'s'} changed on this phone`:'All altitudes are the built-in values';return}
+function fillSel(keep){const v=keep?esel.value:null;eloc.style.display=emodeV==='tol'?'block':'none';
+
   if(emodeV==='tol'){esel.innerHTML=ETOLS.map(e=>`<option value="${e.t.id}">${e.t.orig?'✓ moved · ':''}${e.label}</option>`).join('');if(v)esel.value=v;
     ehint.textContent='Tap the map where you actually launch, or stand on the spot and use your location. The guide reloads with the TOL moved. Undo puts it back.';
     const nm=D.tols.filter(t=>t.orig).length;estat.textContent=`${nm} TOL${nm===1?'':'s'} moved`;return}
@@ -716,8 +713,7 @@ function fillSel(keep){const v=keep?esel.value:null;eloc.style.display=emodeV===
 function curLeg(){return LEGS.find(l=>l.key===esel.value)}
 function curRoute(){const k=esel.value;if(emodeV==='alt')return ((k in EDITS.alts)?EDITS.alts[k]:(BAKED.alts||{})[k])||[];return ((k in EDITS.routes)?EDITS.routes[k]:BAKED.routes[k])||[]}
 const flTol=f=>tolOf(idxOfFlight(f));
-function focusSel(){if(emodeV==='agl'){eagl.value=agl(esel.value);const i=D.areas.findIndex(a=>a.name===esel.value);if(i>=0){const b=shapes[i].bb||null;selArea(i,true)}return}
-  if(emodeV==='alt'){const T=flTol(esel.value),pts=[[T.x,T.y],...curRoute().map(q=>P(q[0],q[1]))],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),m=400*K;
+function focusSel(){if(emodeV==='alt'){const T=flTol(esel.value),pts=[[T.x,T.y],...curRoute().map(q=>P(q[0],q[1]))],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),m=400*K;
     flyTo([Math.min(...xs)-m,Math.min(...ys)-m,Math.max(...xs)-Math.min(...xs)+2*m,Math.max(...ys)-Math.min(...ys)+2*m]);return}
   if(emodeV==='route'){const l=curLeg();if(!l)return;const pts=[[l.from.x,l.from.y],[l.to.x,l.to.y],...curRoute().map(q=>P(q[0],q[1]))],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),m=200*K;
     flyTo([Math.min(...xs)-m,Math.min(...ys)-m,Math.max(...xs)-Math.min(...xs)+2*m,Math.max(...ys)-Math.min(...ys)+2*m])}
@@ -737,7 +733,7 @@ function drawEdit(s){s=s||vb[2]/svg.getBoundingClientRect().width;gEdit.innerHTM
     [l.from,l.to].forEach(t=>gEdit.appendChild(el('circle',{cx:t.x,cy:t.y,r:16*s,class:'ering',style:'stroke:#e8590c'})))}
   else{const t=tolById[+esel.value];if(!t)return;gEdit.appendChild(el('circle',{cx:t.x,cy:t.y,r:16*s,class:'ering',style:emodeV==='tol'?'stroke:#e8590c':''}));
     if(emodeV==='tol'&&t.orig){const[x,y]=P(t.orig[0],t.orig[1]);gEdit.appendChild(el('circle',{cx:x,cy:y,r:7*s,class:'vtx',style:'stroke:#999;fill:#fff;stroke-dasharray:2 2'}));gEdit.appendChild(el('line',{x1:x,y1:y,x2:t.x,y2:t.y,class:'trfaint'}))}}}
-function editTap(lon,lat){if(emodeV==='agl')return;const p=[+lon.toFixed(6),+lat.toFixed(6)];
+function editTap(lon,lat){const p=[+lon.toFixed(6),+lat.toFixed(6)];
   if(emodeV==='tol'){moveTol(esel.value,p);return}
   if(emodeV==='alt'){EDITS.alts[esel.value]=[...curRoute(),p]}else if(emodeV==='route'){EDITS.routes[esel.value]=[...curRoute(),p]}else{EDITS.entrances[esel.value]=p}
   saveEdits();graph=null;dCache.clear();fillSel(true);drawEdit();drawEnt();eout.style.display='none'}
@@ -747,14 +743,10 @@ bedit.onclick=()=>{editOn=!editOn;bedit.classList.toggle('on',editOn);edit.style
 eexit.onclick=()=>bedit.onclick();
 emode.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;emodeV=b.dataset.m;emode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fillSel();focusSel();drawEdit()});
 esel.onchange=()=>{focusSel();drawEdit()};
-eaglsave.onclick=()=>{const m=esel.value,v=Math.round(+eagl.value);
-  if(!(v>=50&&v<=400)){estat.textContent='Enter an altitude between 50 and 400 ft';return}
-  if(v>390&&!eaglsave.dataset.armed){eaglsave.dataset.armed=1;eaglsave.textContent='Over 390. Save?';setTimeout(()=>{delete eaglsave.dataset.armed;eaglsave.textContent='Save'},4000);return}
-  delete eaglsave.dataset.armed;eaglsave.textContent='Save';if(v===BAKED.agl[m])delete EDITS.agl[m];else EDITS.agl[m]=v;saveEdits();fillSel(true);renderList();refresh();estat.textContent=`${AL(m)} set to ${v} ft. `+estat.textContent};
-eundo.onclick=()=>{if(emodeV==='agl'){delete EDITS.agl[esel.value];saveEdits();fillSel(true);eagl.value=agl(esel.value);renderList();refresh();return}if(emodeV==='tol'){resetTol(esel.value);return}graph=null;dCache.clear();if(emodeV==='alt'){const r=curRoute().slice(0,-1);EDITS.alts[esel.value]=r.length?r:null}else if(emodeV==='route'){const r=curRoute().slice(0,-1);EDITS.routes[esel.value]=r.length?r:null}else EDITS.entrances[esel.value]=null;saveEdits();fillSel(true);drawEdit();drawEnt()};
+eundo.onclick=()=>{if(emodeV==='tol'){resetTol(esel.value);return}graph=null;dCache.clear();if(emodeV==='alt'){const r=curRoute().slice(0,-1);EDITS.alts[esel.value]=r.length?r:null}else if(emodeV==='route'){const r=curRoute().slice(0,-1);EDITS.routes[esel.value]=r.length?r:null}else EDITS.entrances[esel.value]=null;saveEdits();fillSel(true);drawEdit();drawEnt()};
 eclear.onclick=()=>{if(!eclear.dataset.armed){eclear.dataset.armed=1;eclear.textContent='Tap to confirm';setTimeout(()=>{eclear.textContent='Clear';delete eclear.dataset.armed},3000);return}
-  delete eclear.dataset.armed;eclear.textContent='Clear';if(emodeV==='agl'){EDITS.agl={};saveEdits();fillSel(true);renderList();refresh();return}if(emodeV==='tol'){resetTol(esel.value);return}graph=null;dCache.clear();if(emodeV==='alt')EDITS.alts[esel.value]=null;else if(emodeV==='route')EDITS.routes[esel.value]=null;else EDITS.entrances[esel.value]=null;saveEdits();fillSel(true);drawEdit();drawEnt()};
-ecopy.onclick=async()=>{const out={entrances:{},routes:{},alts:{},tols:EDITS.tols,agl:EDITS.agl,drives:tracks};AFL.forEach(f=>{const a=getAlt(f);if(a)out.alts[f]=a});
+  delete eclear.dataset.armed;eclear.textContent='Clear';if(emodeV==='tol'){resetTol(esel.value);return}graph=null;dCache.clear();if(emodeV==='alt')EDITS.alts[esel.value]=null;else if(emodeV==='route')EDITS.routes[esel.value]=null;else EDITS.entrances[esel.value]=null;saveEdits();fillSel(true);drawEdit();drawEnt()};
+ecopy.onclick=async()=>{const out={entrances:{},routes:{},alts:{},tols:EDITS.tols,drives:tracks};AFL.forEach(f=>{const a=getAlt(f);if(a)out.alts[f]=a});
   D.tols.forEach(t=>{const e=getEnt(t.id);if(e)out.entrances[t.id]=e});LEGS.forEach(l=>{const r=getRoute(l.key);if(r)out.routes[l.key]=r});
   const txt='Cider guide edits v1\n'+JSON.stringify(out);eout.value=txt;
   try{await navigator.clipboard.writeText(txt);estat.textContent='Copied. Paste it into the chat with Claude to make it permanent.';eout.style.display='none'}
