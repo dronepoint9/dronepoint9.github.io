@@ -89,6 +89,8 @@ svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:no
 #pf{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid #1d4ed8;border-radius:12px;padding:10px 14px}
 #pf .pfh{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}#pf .pfh b{font-size:15px}#pf .pfh span{font-size:13px;color:var(--muted);font-weight:600}
 #pf .pfreset{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);margin-right:8px}
+#pf .pfc{margin-top:6px}#pf .pfcr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f0efe9}#pf .pfcr span{flex:1;font-size:14.5px}#pf .pfcr small{display:block;color:var(--muted);font-size:12.5px}
+#pf .pfcr a{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:700;font-size:13.5px;color:#1d4ed8;text-decoration:none;background:#fff}
 #pf.ok{border-left-color:var(--ok)}#pf.ok .pfh b{color:var(--ok)}
 #pf .sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
 #pf .sub{font-size:12.5px;color:var(--muted);margin:-2px 0 4px}
@@ -574,6 +576,9 @@ const PF=[
 const EOD=[
  {sec:'After the last array',items:[['eptw','Turn in the PTW paperwork'],['estop','Go to the base and stop logging'],['eend','Enter the base end time in Field Log'],['epack','Power down the base and pack up']]},
  {sec:'Then',sub:'After packing up, on the drive home if there are two of you, or once you are done for the day',items:[['ejson','Export the Field Log JSON'],['eshots','Save the controller screenshots of every flight']]}];
+// Primoris site contacts (Nick, Dec 2026), always shown at the bottom of the checklist card
+const CONTACTS=[['Kyle Nagel','+17207243839','720-724-3839'],['Teddy Charalab','+17205568026','720-556-8026']];
+const contactsHtml=()=>`<div class="pfc"><div class="sec">Primoris site contacts</div>${CONTACTS.map(([n,t,d])=>`<div class="pfcr"><span><b>${n}</b><small>${d}</small></span><a href="tel:${t}">Call</a><a href="sms:${t}">Text</a></div>`).join('')}</div>`;
 // NOAA sunrise for the site, shown in Eastern time
 function sunrise(dt){const lat=43.1,lon=-78.2,r=Math.PI/180,N=Math.floor((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(dt.getFullYear(),0,0))/864e5),
   g=2*Math.PI/365*(N-1+(6-12)/24),eq=229.18*(7.5e-5+1.868e-3*Math.cos(g)-3.2077e-2*Math.sin(g)-1.4615e-2*Math.cos(2*g)-4.0849e-2*Math.sin(2*g)),
@@ -584,7 +589,7 @@ const sunTxt=()=>{try{return 'Sunrise today '+sunrise(new Date()).toLocaleTimeSt
 function renderPF(){const eod=!pickNext(),L=eod?EOD:PF,all=L.flatMap(x=>x.items),n=all.filter(i=>pfDone[i[0]]).length,ok=n===all.length;
   const open=pfOpen===null?!ok:pfOpen;pf.className=ok?'ok':'';
   pf.innerHTML=`<div class="pfh"><b>${eod?'End of day':'Pre-flight'}${ok?' &#10003;':''}</b><span>${n?`<button class="pfreset">Reset</button>`:''}${ok?'All done':n+' of '+all.length}${open?' &#9652;':' &#9662;'}</span></div>`+(open?L.map(x=>`<div class="sec">${x.sec}</div>${x.sub?`<div class="sub">${x.sub}</div>`:''}`+
-    x.items.map(([id,t,d])=>`<label class="${pfDone[id]?'on':''}"><input type="checkbox" data-pf="${id}" ${pfDone[id]?'checked':''}><span>${t}${d?`<small>${d==='@SUN'?sunTxt():d}</small>`:''}</span></label>`).join('')).join(''):'');
+    x.items.map(([id,t,d])=>`<label class="${pfDone[id]?'on':''}"><input type="checkbox" data-pf="${id}" ${pfDone[id]?'checked':''}><span>${t}${d?`<small>${d==='@SUN'?sunTxt():d}</small>`:''}</span></label>`).join('')).join(''):'')+contactsHtml();
   pf.querySelector('.pfh').onclick=e=>{if(e.target.closest('.pfreset'))return;pfOpen=!open;renderPF()};
   const rb=pf.querySelector('.pfreset');if(rb)rb.onclick=()=>{if(!rb.dataset.armed){rb.dataset.armed=1;rb.textContent='Tap again to clear';setTimeout(()=>{if(document.body.contains(rb)){delete rb.dataset.armed;rb.textContent='Reset'}},3000);return}
     histSnap('reset '+(eod?'end of day':'pre-flight'));L.flatMap(x=>x.items).forEach(i=>delete pfDone[i[0]]);pfOpen=null;save();renderPF();syncBack()};
