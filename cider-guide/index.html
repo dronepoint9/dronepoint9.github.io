@@ -680,7 +680,7 @@ function renderNext(){document.querySelectorAll('.poly.next').forEach(p=>p.class
   if(pFrom.id!==tgt.id){if(pFrom.gate||tgt.gate){const lp=legPath(pFrom,tgt);rt=lp&&{pts:lp.path.slice(1,-1),direct:lp.direct}}else rt=routeBetween(pFrom,tgt)}else rt={pts:[],direct:true};
   if(rt&&(driveIn||lead.length))rt={pts:[...lead,...rt.pts,...(driveIn?[[park.lon,park.lat],...inPts(o.flight)]:(tgt!==launch?[[tgt.lon,tgt.lat]]:[]))],direct:rt.direct};
   if(p.id===launch.id&&!lead.length)rt=null;const route=rt&&rt.pts;
-  let path=null,lines=[];lines.push(`Commanded: ${aglList(o)} AGL${(o.bat||1)>1?', both batteries':''}`);lines.push(`Before takeoff: obstacle avoidance on · ${rthTxt(o)}`);
+  let path=null,lines=[];lines.push(`Commanded: ${aglList(o)} AGL${(o.bat||1)>1?', both batteries':''}`);lines.push(`Before takeoff: RTK fix · obstacle avoidance on · ${rthTxt(o)}`);lines.push('After landing: check the RTK photo counts (Fix, Float, Single)');
   if(route){path=[[p.lon,p.lat],...route,[launch.lon,launch.lat]];lines.push(`${distTxt(pathLen(path))} along ${rt.direct?'the traced route':'traced roads'} from ${fromTxt(p)}`);
     if(me)lines.push(`${distTxt(hav([me.lon,me.lat],[t.lon,t.lat]))} straight-line from you`)}
   else if(me){path=[[me.lon,me.lat],[launch.lon,launch.lat]];lines.push(`${distTxt(hav(path[0],path[1]))} straight-line from you`)}
