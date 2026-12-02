@@ -88,6 +88,7 @@ svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:no
 .poly.next{stroke:#e8590c!important;stroke-width:3.5}
 #pf{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid #1d4ed8;border-radius:12px;padding:10px 14px}
 #pf .pfh{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}#pf .pfh b{font-size:15px}#pf .pfh span{font-size:13px;color:var(--muted);font-weight:600}
+#pf .pfreset{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);margin-right:8px}
 #pf.ok{border-left-color:var(--ok)}#pf.ok .pfh b{color:var(--ok)}
 #pf .sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
 #pf .sub{font-size:12.5px;color:var(--muted);margin:-2px 0 4px}
@@ -471,7 +472,7 @@ items.addEventListener('click',e=>{const it=e.target.closest('.item');if(!it||e.
   if(e.target.tagName==='INPUT'){histSnap((e.target.checked?'check on ':'uncheck on ')+(n!==undefined?n.replace('Array ',''):fl(k)));const ks=n!==undefined?flightsOf(n):[k];ks.forEach(j=>markDone(j,e.target.checked));save();refresh();return}
   if(wideOn)side.scrollTo({top:0,behavior:'smooth'});show('map');selArea(n!==undefined?idx[n]:idx[D.order[k].members[0]],true);mapwrap.scrollIntoView({behavior:'smooth'})});
 sortbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sortMode=b.dataset.s;try{localStorage.setItem('cider-sort',sortMode)}catch(_){}renderList()});
-reset.onclick=()=>{if(reset.dataset.armed){altMan={};lastAlt=null;lastGate=null;lastIn=null;try{localStorage.setItem('cider-altman-v1','{}')}catch(e){}hist=[];try{localStorage.setItem('cider-hist-v1','[]')}catch(e){}batDone={};pfDone={};pfOpen=null;done.clear();skipped.clear();closed.clear();notflown.clear();last=null;plan=D.order.map((o,j)=>j);tags={};save();renderList();refresh();reset.textContent='Reset';geomsgShow('Reset: checks, closures and alternate routes cleared',2500);delete reset.dataset.armed}else{reset.dataset.armed=1;reset.textContent='Tap again to clear';setTimeout(()=>{reset.textContent='Reset';delete reset.dataset.armed},3000)}};
+reset.onclick=()=>{if(reset.dataset.armed){altMan={};lastAlt=null;lastGate=null;lastIn=null;try{localStorage.setItem('cider-altman-v1','{}')}catch(e){}hist=[];try{localStorage.setItem('cider-hist-v1','[]')}catch(e){}batDone={};done.clear();skipped.clear();closed.clear();notflown.clear();last=null;plan=D.order.map((o,j)=>j);tags={};save();renderList();refresh();reset.textContent='Reset';geomsgShow('Reset: checks, closures and alternate routes cleared',2500);delete reset.dataset.armed}else{reset.dataset.armed=1;reset.textContent='Tap again to clear';setTimeout(()=>{reset.textContent='Reset';delete reset.dataset.armed},3000)}};
 function show(v){mapview.style.display=v==='map'?'block':'none';list.style.display=v==='list'?'block':'none';tMap.classList.toggle('on',v==='map');tList.classList.toggle('on',v==='list');if(v==='map'){if(pendingFit){const b=pendingFit;pendingFit=null;fit(b)}else apply()}}
 tMap.onclick=()=>show('map');tList.onclick=()=>show('list');
 
@@ -564,7 +565,7 @@ async function copyTracks(){const txt='Cider guide drives v1\n'+JSON.stringify(t
 
 // ---- Cider pre-flight and end-of-day checklists (Nick's order). Checks are per phone, cleared by Reset, undone by Back.
 const PF=[
- {sec:'Before leaving the office',items:[['bat','Batteries charged'],['ctl','Controller and phone charged'],['bs','Base station charged'],['rod','Tripod and rover rod packed'],['fuel','Truck fueled','At least three quarters of a tank']]},
+ {sec:'Before leaving the office',items:[['bat','Batteries charged'],['ctl','Controller and phone charged'],['bs','Base station charged'],['rod','Tripod and rover rod packed'],['fuel','Truck fueled','At least three quarters of a tank'],['gear','Gear packed','Steel toe boots, hard hat, ID badge, sunglasses, and dressed warm'],['food','Pack water and food','No time to stop for lunch on site']]},
  {sec:'On site',items:[['base','Set up the base'],['truck','Leave the key in the truck and keep it running','All day on site, so the Starlink and chargers stay powered'],['blog','Start base logging and take a screenshot','Confirms it is running and records the start time'],['bstart','Enter the base start time in Field Log'],
    ['ptw','Get the PTW paperwork at the main office'],['clos','Mark today\'s closures in the Checklist','While filling out the PTW'],['drive','Drive to the first array']]},
  {sec:'At the first array',items:[['drone','Set up the drone','Fully charged battery and an SD card in'],['air','Check airspace in Airhub Portal','Any new NOTAMs or TFRs'],['wx','Check the weather and take the UAV Forecast screenshot'],['sun','Wait until sunrise or just after','@SUN']]},
@@ -582,9 +583,11 @@ function sunrise(dt){const lat=43.1,lon=-78.2,r=Math.PI/180,N=Math.floor((Date.U
 const sunTxt=()=>{try{return 'Sunrise today '+sunrise(new Date()).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})}catch(e){return ''}};
 function renderPF(){const eod=!pickNext(),L=eod?EOD:PF,all=L.flatMap(x=>x.items),n=all.filter(i=>pfDone[i[0]]).length,ok=n===all.length;
   const open=pfOpen===null?!ok:pfOpen;pf.className=ok?'ok':'';
-  pf.innerHTML=`<div class="pfh"><b>${eod?'End of day':'Pre-flight'}${ok?' &#10003;':''}</b><span>${ok?'All done':n+' of '+all.length}${open?' &#9652;':' &#9662;'}</span></div>`+(open?L.map(x=>`<div class="sec">${x.sec}</div>${x.sub?`<div class="sub">${x.sub}</div>`:''}`+
+  pf.innerHTML=`<div class="pfh"><b>${eod?'End of day':'Pre-flight'}${ok?' &#10003;':''}</b><span>${n?`<button class="pfreset">Reset</button>`:''}${ok?'All done':n+' of '+all.length}${open?' &#9652;':' &#9662;'}</span></div>`+(open?L.map(x=>`<div class="sec">${x.sec}</div>${x.sub?`<div class="sub">${x.sub}</div>`:''}`+
     x.items.map(([id,t,d])=>`<label class="${pfDone[id]?'on':''}"><input type="checkbox" data-pf="${id}" ${pfDone[id]?'checked':''}><span>${t}${d?`<small>${d==='@SUN'?sunTxt():d}</small>`:''}</span></label>`).join('')).join(''):'');
-  pf.querySelector('.pfh').onclick=()=>{pfOpen=!open;renderPF()};
+  pf.querySelector('.pfh').onclick=e=>{if(e.target.closest('.pfreset'))return;pfOpen=!open;renderPF()};
+  const rb=pf.querySelector('.pfreset');if(rb)rb.onclick=()=>{if(!rb.dataset.armed){rb.dataset.armed=1;rb.textContent='Tap again to clear';setTimeout(()=>{if(document.body.contains(rb)){delete rb.dataset.armed;rb.textContent='Reset'}},3000);return}
+    histSnap('reset '+(eod?'end of day':'pre-flight'));L.flatMap(x=>x.items).forEach(i=>delete pfDone[i[0]]);pfOpen=null;save();renderPF();syncBack()};
   pf.querySelectorAll('[data-pf]').forEach(c=>c.onchange=()=>{const id=c.dataset.pf,lab=all.find(i=>i[0]===id)[1];histSnap((c.checked?'check ':'uncheck ')+lab);if(c.checked)pfDone[id]=1;else delete pfDone[id];
     const nowOk=all.every(i=>pfDone[i[0]]);if(nowOk)pfOpen=null;save();renderPF();syncBack()})}
 // keep the Next card's Back button current without redrawing the card
