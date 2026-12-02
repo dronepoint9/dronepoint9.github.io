@@ -564,8 +564,8 @@ async function copyTracks(){const txt='Cider guide drives v1\n'+JSON.stringify(t
 
 // ---- Cider pre-flight and end-of-day checklists (Nick's order). Checks are per phone, cleared by Reset, undone by Back.
 const PF=[
- {sec:'Before leaving the office',items:[['bat','Batteries charged'],['ctl','Controller and phone charged'],['bs','Base station charged'],['rod','Tripod and rover rod packed']]},
- {sec:'On site',items:[['base','Set up the base'],['blog','Start base logging and take a screenshot','Confirms it is running and records the start time'],['bstart','Enter the base start time in Field Log'],
+ {sec:'Before leaving the office',items:[['bat','Batteries charged'],['ctl','Controller and phone charged'],['bs','Base station charged'],['rod','Tripod and rover rod packed'],['fuel','Truck fueled','At least three quarters of a tank']]},
+ {sec:'On site',items:[['base','Set up the base'],['truck','Leave the key in the truck and keep it running','All day on site, so the Starlink and chargers stay powered'],['blog','Start base logging and take a screenshot','Confirms it is running and records the start time'],['bstart','Enter the base start time in Field Log'],
    ['ptw','Get the PTW paperwork at the main office'],['clos','Mark today\'s closures in the Checklist','While filling out the PTW'],['drive','Drive to the first array']]},
  {sec:'At the first array',items:[['drone','Set up the drone','Fully charged battery and an SD card in'],['air','Check airspace in Airhub Portal','Any new NOTAMs or TFRs'],['wx','Check the weather and take the UAV Forecast screenshot'],['sun','Wait until sunrise or just after','@SUN']]},
  {sec:'Right before takeoff',items:[['rtk','RTK connected','NYSNET, or Pilotbyte if NYSNET is inactive'],['dw','Dewarping off'],['oa','Obstacle avoidance on'],['rth','Exit route mode or return to home set','Exit route on chained flights, return to home on the last one']]},
