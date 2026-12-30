@@ -2,12 +2,12 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>GEODNET layer test</name>
-    <description>Test file for the Google Earth network link check. Version 1.</description>
+    <description>Test file for the Google Earth network link check. Version 2.</description>
     <Placemark>
-      <name>Test point, version 1</name>
-      <description>If you can see this, the network link loaded version 1.</description>
+      <name>Test point, version 2</name>
+      <description>If you can see this, the network link loaded version 2.</description>
       <Point>
-        <coordinates>-78.8784,42.8867,0</coordinates>
+        <coordinates>-78.8650,42.8950,0</coordinates>
       </Point>
     </Placemark>
   </Document>
