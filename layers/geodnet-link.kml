@@ -2,11 +2,11 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <NetworkLink>
     <name>GEODNET stations (live)</name>
-    <description>Loads the GEODNET station layer from dronepoint9.github.io. Updates when the source file changes.</description>
+    <description>Loads the full GEODNET (Pilotbyte) station layer from dronepoint9.github.io. The file is rebuilt every Monday by WF 36 on the Automation Server. Google Earth checks for a new copy every hour.</description>
     <refreshVisibility>0</refreshVisibility>
     <flyToView>0</flyToView>
     <Link>
-      <href>https://dronepoint9.github.io/layers/geodnet-test.kml</href>
+      <href>https://dronepoint9.github.io/layers/geodnet-stations.kmz</href>
       <refreshMode>onInterval</refreshMode>
       <refreshInterval>3600</refreshInterval>
     </Link>
