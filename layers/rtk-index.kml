@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>RTK base stations</name>
+    <description>One folder per correction network, each station with a 15 km ring. GEODNET (Pilotbyte) is orange and NYSNet (NYSDOT) is blue-green. New networks are added to this file on GitHub, so they show up without downloading anything again.</description>
+    <open>1</open>
+    <NetworkLink>
+      <name>GEODNET stations (Pilotbyte)</name>
+      <refreshVisibility>0</refreshVisibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://dronepoint9.github.io/layers/geodnet-stations.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>3600</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>NYSNet stations (NYSDOT)</name>
+      <refreshVisibility>0</refreshVisibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://dronepoint9.github.io/layers/nysnet-stations.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>3600</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Document>
+</kml>
