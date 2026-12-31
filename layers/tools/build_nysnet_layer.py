@@ -10,7 +10,7 @@ from xml.dom import minidom
 from pyproj import Geod
 
 G = Geod(ellps="WGS84")
-COLOR = "ffb4c800"  # blue-green (KML order is alpha, blue, green, red); GEODNET is orange
+COLOR = "ff00c800"  # green (KML order is alpha, blue, green, red); GEODNET is orange
 
 def dd(s):
     d, m, x = s.split()

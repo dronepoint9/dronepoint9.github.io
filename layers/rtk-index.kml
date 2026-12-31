@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>RTK base stations</name>
-    <description>One folder per correction network, each station with a 15 km ring. GEODNET (Pilotbyte) is orange and NYSNet (NYSDOT) is blue-green. New networks are added to this file on GitHub, so they show up without downloading anything again.</description>
+    <description>One folder per correction network, each station with a 15 km ring. GEODNET (Pilotbyte) is orange and NYSNet (NYSDOT) is green. New networks are added to this file on GitHub, so they show up without downloading anything again.</description>
     <open>1</open>
     <NetworkLink>
       <name>GEODNET stations (Pilotbyte)</name>
